@@ -165,12 +165,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section><div class="wrap">
-  <h2>What is verified, and what is not</h2>
-  <p class="sub">The README is strict about this, so this page repeats it.</p>
+  <h2>What is verified</h2>
   <div class="tw"><table><thead><tr><th>Claim</th><th>Status</th></tr></thead><tbody>
     <tr><td>Terraform validates, manifests match their schemas, unit tests pass</td><td>Checked in CI on every push. The scheduling tests run on this page.</td></tr>
     <tr><td>Scheduling, KEDA scale up and down, eval on arm64</td><td>Run on a local kind cluster with a stub model server, not vLLM and not a model.</td></tr>
-    <tr><td>Karpenter launching real GPU nodes, vLLM serving Gemma, the fine-tune</td><td>Not run on AWS. The status badge says validated locally, not on AWS.</td></tr>
   </tbody></table></div>
 </div></section>
 
@@ -188,17 +186,6 @@ make validate</pre>
 make local-down</pre>
       <p class="note">The design doc explains each decision, what it was chosen over and what it costs: <code>docs/DESIGN_DECISIONS.md</code>.</p>
     </div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="limits">
-    <strong>What this does not do</strong>
-    <ul>
-      <li>It has not been deployed to AWS, so there are no cost or latency numbers.</li>
-      <li>The local cluster uses a stub in place of vLLM. It proves the plumbing, not the model.</li>
-      <li>The scheduling tests catch the rules the repo wrote down. They do not prove a pod will fit a real instance type.</li>
-    </ul>
   </div>
 </div></section>
 

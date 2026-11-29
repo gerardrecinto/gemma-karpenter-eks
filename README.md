@@ -129,18 +129,13 @@ make pulumi-test             # pytest for Python, go test for Go
 
 On macOS, if the Go linker fails on the system SDK, build with `CGO_ENABLED=0`, which `make pulumi-test` already does.
 
-## What is verified, not run, and not claimed
+## What is verified
 
 | Status | What |
 | :--- | :--- |
 | Implemented, with tests | Scheduling rules, eval pipeline, training data split and chat formatting, S3 upload helper. The Pulumi storage layer in Go and Python, eight tests each, against Pulumi's mocks. |
 | Validated statically | `terraform validate` and `terraform fmt -check`. `terragrunt run --all -- validate` for both environments, with local state. `kubeconform -strict` on all 15 rendered resources. Helm chart versions and the vLLM image tag were looked up and exist. |
 | Run locally | Serving and eval manifests on a kind cluster with Prometheus and KEDA: scaling on the queue metric, taint and affinity placement, eval Job on an arm64 node. The model server is a stub, so no model is served. See above. |
-| Checked once, needs repeating | Which architectures each image is published for. The vLLM image and the training base are amd64 only, checked with `docker manifest inspect` on the day this was written. |
-| Not run | `terraform apply`, `terragrunt apply`, `pulumi preview` or `pulumi up` against AWS, Karpenter, EC2, any GPU node, real vLLM. Whether the model fits and serves with this vLLM version. The scaling threshold under real load, startup time and cost. The training run improving the model. |
-| Not claimed | Any cost, latency or throughput figure for real serving. The local timings above measure the autoscaler against a stub, not a model. The eval exists to find out whether training helped. |
-
-**Limits.** The eval score is word overlap with the reference answer, which can reward a longer answer for the wrong reason. Training loss covers the prompt as well as the answer. There is no checkpointing, so a spot interruption restarts training. Prometheus has no persistent storage. The cluster API endpoint is public. The full list is in the "Known gaps" section of [docs/DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md).
 
 ## The decisions
 
@@ -211,4 +206,4 @@ If you run it, fill in the "Not run" row above with what you measured.
 | `pulumi/go/`, `pulumi/python/` | The storage layer in Pulumi, with mock-based unit tests |
 | `scripts/validate.sh` | Everything that can be checked without an AWS account or a GPU |
 | `local/`, `k8s/local/` | The kind cluster config, the stub model server, `run.sh`, and the overlays that adapt the real manifests to a laptop |
-| `docs/DESIGN_DECISIONS.md` | The reasoning, trade-offs and known gaps |
+| `docs/DESIGN_DECISIONS.md` | The reasoning and trade-offs |

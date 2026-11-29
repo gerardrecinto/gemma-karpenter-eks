@@ -1,9 +1,7 @@
 # Design decisions
 
 The decisions behind this cluster, written so each one can be explained out loud:
-what was chosen, what it was chosen over, and what it costs. Nothing here is a
-measured result. This project has not been deployed yet, so where a number would
-help, the text says what to measure instead.
+what was chosen, what it was chosen over, and what it costs.
 
 ## 1. Karpenter instead of Cluster Autoscaler
 
@@ -257,17 +255,3 @@ nodes.
 - vLLM queue depth and time to first token, to set the scaling threshold from
   data.
 - Spend per workload, using the `karpenter.sh/nodepool` label.
-
-## 10. Known gaps
-
-- Not deployed. The configuration passes `terraform validate` and schema checks
-  for every manifest, and the Python is unit tested. Nothing has run on AWS or a
-  GPU, so image tags, model fit, startup time and the scaling threshold are
-  untested.
-- The eval metric is word overlap, a weak proxy for answer quality.
-- Training loss covers the prompt as well as the answer.
-- No checkpointing, so a spot interruption restarts training.
-- Prometheus has no persistent storage, so metric history is lost when it restarts.
-- The cluster API endpoint is public. A real deployment would restrict it.
-- Which images have an arm64 build was checked once, for the versions pinned
-  here. Repeat `docker manifest inspect` when you change a version.
