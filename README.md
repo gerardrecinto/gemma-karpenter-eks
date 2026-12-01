@@ -2,6 +2,8 @@
 
 # gemma-karpenter-eks
 
+**Live site:** [https://gerardrecinto.github.io/gemma-karpenter-eks/](https://gerardrecinto.github.io/gemma-karpenter-eks/)
+
 **Serve and fine-tune Gemma on EKS, with Karpenter, Graviton and GPU node pools, vLLM and KEDA.**
 
 [Design decisions](docs/DESIGN_DECISIONS.md) · [Status](#what-is-verified-not-run-and-not-claimed) · [Try it without AWS](#try-it-in-five-minutes-no-aws-no-gpu) · [Run it locally](#run-it-on-a-local-cluster-no-aws-no-gpu) · [Terragrunt](#environments-with-terragrunt-shared-variables-written-once) · [Pulumi](#the-storage-layer-in-pulumi-go-and-python) · [Run it on AWS](#run-it-on-aws)
